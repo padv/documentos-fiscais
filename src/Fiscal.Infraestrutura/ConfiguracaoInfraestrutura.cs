@@ -1,5 +1,6 @@
 using Fiscal.Aplicacao.Documentos;
 using Fiscal.Aplicacao.Resumos;
+using Fiscal.Infraestrutura.Mensageria;
 using Fiscal.Infraestrutura.Persistencia;
 using Fiscal.Infraestrutura.Seguranca;
 using Fiscal.Infraestrutura.Xml;
@@ -20,6 +21,8 @@ public static class ConfiguracaoInfraestrutura
         servicos.AddDbContext<FiscalContexto>(o => o.UseSqlite(configuracao.GetConnectionString("Fiscal")));
         servicos.AddScoped<IRepositorioDocumentos, RepositorioDocumentos>();
         servicos.AddScoped<IRepositorioResumos, RepositorioResumos>();
+
+        servicos.Configure<OpcoesRabbitMq>(configuracao.GetSection("RabbitMq"));
 
         return servicos;
     }

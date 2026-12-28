@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Fiscal.Api\Fiscal.Api.csproj" />
+    <ProjectReference Include="..\..\src\Fiscal.Worker\Fiscal.Worker.csproj" />
   </ItemGroup>
 
   <ItemGroup>

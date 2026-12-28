@@ -3,6 +3,7 @@ using Fiscal.Api;
 using Fiscal.Api.Seguranca;
 using Fiscal.Aplicacao.Documentos;
 using Fiscal.Infraestrutura;
+using Fiscal.Infraestrutura.Mensageria;
 using Fiscal.Infraestrutura.Persistencia;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AdicionarInfraestrutura(builder.Configuration);
 builder.Services.AddScoped<ServicoDocumentos>();
+builder.Services.AddHostedService<PublicadorOutbox>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));

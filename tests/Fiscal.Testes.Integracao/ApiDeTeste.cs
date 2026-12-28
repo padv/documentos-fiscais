@@ -2,8 +2,10 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Fiscal.Infraestrutura.Mensageria;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
 
 namespace Fiscal.Testes.Integracao;
@@ -26,6 +28,10 @@ public class ApiDeTeste : WebApplicationFactory<Program>
         builder.UseSetting("ConnectionStrings:Fiscal", $"Data Source={ArquivoBanco}");
         builder.UseSetting("Criptografia:Chave", new string('t', 32));
         builder.UseSetting("Autenticacao:ApiKey", ApiKey);
+
+        // Estes testes não dependem do RabbitMQ.
+        builder.ConfigureTestServices(servicos =>
+            servicos.Remove(servicos.Single(s => s.ImplementationType == typeof(PublicadorOutbox))));
     }
 
     public HttpClient CriarCliente()
