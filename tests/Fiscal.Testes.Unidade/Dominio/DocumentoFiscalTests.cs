@@ -45,6 +45,6 @@ public class DocumentoFiscalTests
             ValorTotal = 150.75m
         };
 
-        return new DocumentoFiscal(dados, "<nfeProc />", "hash", Agora);
+        return new DocumentoFiscal(dados, [], "hash", Agora);
     }
 }

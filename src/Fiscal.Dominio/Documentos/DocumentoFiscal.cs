@@ -7,7 +7,7 @@ public class DocumentoFiscal
     // Usado pelo EF Core.
     private DocumentoFiscal() { }
 
-    public DocumentoFiscal(DadosDocumento dados, string xml, string hashXml, DateTime agora)
+    public DocumentoFiscal(DadosDocumento dados, byte[] xml, string hashXml, DateTime agora)
     {
         if (dados.Emitente.Documento is null)
             throw new RegraDeNegocioException("O emitente precisa ter CPF ou CNPJ.");
@@ -41,7 +41,7 @@ public class DocumentoFiscal
     public Participante? Destinatario { get; private set; }
     public decimal ValorTotal { get; private set; }
 
-    public string Xml { get; private set; } = null!;
+    public byte[] Xml { get; private set; } = null!;
     public string HashXml { get; private set; } = null!;
 
     public SituacaoDocumento Situacao { get; private set; }

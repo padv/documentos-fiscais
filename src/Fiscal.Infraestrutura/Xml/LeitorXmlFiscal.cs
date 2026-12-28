@@ -26,7 +26,7 @@ public class LeitorXmlFiscal : ILeitorXmlFiscal
         var xml = Carregar(conteudo);
         var hash = Convert.ToHexString(SHA256.HashData(conteudo));
 
-        return new XmlLido(ExtrairDados(xml), ComoTexto(xml), hash);
+        return new XmlLido(ExtrairDados(xml), hash);
     }
 
     private static XDocument Carregar(byte[] conteudo)
@@ -34,7 +34,7 @@ public class LeitorXmlFiscal : ILeitorXmlFiscal
         try
         {
             using var leitor = XmlReader.Create(new MemoryStream(conteudo), Configuracao);
-            return XDocument.Load(leitor, LoadOptions.PreserveWhitespace);
+            return XDocument.Load(leitor);
         }
         catch (XmlException)
         {
@@ -159,7 +159,4 @@ public class LeitorXmlFiscal : ILeitorXmlFiscal
 
         return atual;
     }
-
-    private static string ComoTexto(XDocument xml) =>
-        xml.Declaration + xml.ToString(SaveOptions.DisableFormatting);
 }
