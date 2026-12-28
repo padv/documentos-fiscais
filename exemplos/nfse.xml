@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NFSe versao="1.00" xmlns="http://www.sped.fazenda.gov.br/nfse">
+  <infNFSe Id="NFS35503081211222333000181000000000005626121234567892">
+    <nNFSe>56</nNFSe>
+    <emit>
+      <CNPJ>11222333000181</CNPJ>
+      <xNome>Papelaria Exemplo Ltda</xNome>
+      <enderNac>
+        <cMun>3550308</cMun>
+        <UF>SP</UF>
+      </enderNac>
+    </emit>
+    <valores>
+      <vLiq>490.00</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS>
+        <dhEmi>2026-12-15T09:15:00-03:00</dhEmi>
+        <serie>1</serie>
+        <nDPS>56</nDPS>
+        <toma>
+          <CPF>52998224725</CPF>
+          <xNome>Maria de Teste</xNome>
+        </toma>
+        <valores>
+          <vServPrest>
+            <vServ>500.00</vServ>
+          </vServPrest>
+        </valores>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cteProc versao="4.00" xmlns="http://www.portalfiscal.inf.br/cte">
+  <CTe>
+    <infCte Id="CTe35261211444777000161570010000009871876543212" versao="4.00">
+      <ide>
+        <cUF>35</cUF>
+        <mod>57</mod>
+        <serie>1</serie>
+        <nCT>987</nCT>
+        <dhEmi>2026-12-11T08:00:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11444777000161</CNPJ>
+        <xNome>Transportes Exemplo SA</xNome>
+        <enderEmit>
+          <xMun>Campinas</xMun>
+          <UF>SP</UF>
+        </enderEmit>
+      </emit>
+      <dest>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>Papelaria Exemplo Ltda</xNome>
+        <enderDest>
+          <xMun>São Paulo</xMun>
+          <UF>SP</UF>
+        </enderDest>
+      </dest>
+      <vPrest>
+        <vTPrest>320.00</vTPrest>
+        <vRec>320.00</vRec>
+      </vPrest>
+    </infCte>
+  </CTe>
+</cteProc>

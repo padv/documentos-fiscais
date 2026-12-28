@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nfeProc versao="4.00" xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010000012341123456784" versao="4.00">
+      <ide>
+        <cUF>35</cUF>
+        <natOp>Venda de mercadoria</natOp>
+        <mod>55</mod>
+        <serie>1</serie>
+        <nNF>1234</nNF>
+        <dhEmi>2026-12-10T14:30:00-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>11222333000181</CNPJ>
+        <xNome>Papelaria Exemplo Ltda</xNome>
+        <enderEmit>
+          <xMun>São Paulo</xMun>
+          <UF>SP</UF>
+        </enderEmit>
+      </emit>
+      <dest>
+        <CPF>52998224725</CPF>
+        <xNome>Maria de Teste</xNome>
+        <enderDest>
+          <xMun>Rio de Janeiro</xMun>
+          <UF>RJ</UF>
+        </enderDest>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>001</cProd>
+          <xProd>Caderno 96 folhas</xProd>
+          <qCom>10.0000</qCom>
+          <vUnCom>15.0750</vUnCom>
+          <vProd>150.75</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vProd>150.75</vProd>
+          <vNF>150.75</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

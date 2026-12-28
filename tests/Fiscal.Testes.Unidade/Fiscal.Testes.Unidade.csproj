@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
@@ -20,6 +20,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Fiscal.Dominio\Fiscal.Dominio.csproj" />
+    <ProjectReference Include="..\..\src\Fiscal.Infraestrutura\Fiscal.Infraestrutura.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\exemplos\*.xml" Link="exemplos\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

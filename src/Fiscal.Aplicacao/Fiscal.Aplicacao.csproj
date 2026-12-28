@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Fiscal.Dominio\Fiscal.Dominio.csproj" />
+  </ItemGroup>
+</Project>
