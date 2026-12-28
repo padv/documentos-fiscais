@@ -1,5 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Leva os comentários dos filtros e respostas para o Swagger. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Fiscal.Dominio\Fiscal.Dominio.csproj" />
   </ItemGroup>
+
 </Project>
