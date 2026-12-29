@@ -437,3 +437,6 @@ $RECYCLE.BIN/
 *.db-shm
 *.db-wal
 appsettings.Local.json
+
+# Relatórios do teste de carga
+relatorios-carga/

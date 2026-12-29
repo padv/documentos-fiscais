@@ -21,6 +21,14 @@ public static class GeradorNfe
             """;
     }
 
+    /// <summary>CNPJ válido a partir dos oito primeiros dígitos.</summary>
+    public static string CriarCnpj(int raiz)
+    {
+        var cnpj = $"{raiz:D8}0001";
+        cnpj += Digito(cnpj);
+        return cnpj + Digito(cnpj);
+    }
+
     private static int Digito(string texto)
     {
         var soma = texto.Reverse().Select((c, i) => (c - '0') * (i % 8 + 2)).Sum();
