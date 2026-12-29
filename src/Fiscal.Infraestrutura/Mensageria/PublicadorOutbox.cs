@@ -85,9 +85,14 @@ public class PublicadorOutbox(
             await canal.BasicPublishAsync(
                 _topologia.Exchange, mensagem.Tipo, mandatory: true, propriedades,
                 Encoding.UTF8.GetBytes(mensagem.Conteudo), ct);
+        }
 
-            // Se o processo cair antes desta linha, o evento sai de novo. O consumidor aceita repetição.
-            await contexto.Outbox.Where(m => m.Id == mensagem.Id).ExecuteDeleteAsync(ct);
+        // Apaga o lote de uma vez para ocupar menos a escrita do SQLite. Se o processo cair antes disso,
+        // os eventos saem de novo, e o consumidor aceita repetição.
+        if (mensagens.Count > 0)
+        {
+            var ids = mensagens.Select(m => m.Id).ToList();
+            await contexto.Outbox.Where(m => ids.Contains(m.Id)).ExecuteDeleteAsync(ct);
         }
 
         return mensagens.Count;
