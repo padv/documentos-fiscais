@@ -8,6 +8,8 @@ namespace Fiscal.Api.Controllers;
 [ApiController]
 [Route("api/resumos")]
 [Produces(MediaTypeNames.Application.Json)]
+[ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+[ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
 public class ResumosController(IRepositorioResumos resumos) : ControllerBase
 {
     /// <summary>Total de documentos por emitente no mês. É atualizado pelo Worker, em segundo plano.</summary>

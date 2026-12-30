@@ -35,6 +35,8 @@ builder.Services.AddSwaggerGen(o =>
 {
     o.SwaggerDoc("v1", new OpenApiInfo { Title = "API de documentos fiscais", Version = "v1" });
 
+    o.DescribeAllParametersInCamelCase();
+
     foreach (var arquivo in Directory.GetFiles(AppContext.BaseDirectory, "Fiscal.*.xml"))
         o.IncludeXmlComments(arquivo);
 

@@ -8,6 +8,8 @@ namespace Fiscal.Api.Controllers;
 [ApiController]
 [Route("api/documentos")]
 [Produces(MediaTypeNames.Application.Json)]
+[ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+[ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
 public class DocumentosController(ServicoDocumentos servico, ILogger<DocumentosController> logger) : ControllerBase
 {
     private const int TamanhoMaximoArquivo = 5 * 1024 * 1024;
