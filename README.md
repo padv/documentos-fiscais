@@ -19,6 +19,12 @@ dotnet user-secrets set "Autenticacao:ApiKey" "escolha-uma-chave" --project src/
 dotnet user-secrets set "Criptografia:Chave" "texto-aleatorio-com-pelo-menos-32-caracteres" --project src/Fiscal.Api
 ```
 
+Compile uma vez, para os dois projetos não compilarem ao mesmo tempo:
+
+```
+dotnet build
+```
+
 Depois, em dois terminais:
 
 ```
@@ -55,7 +61,9 @@ Resultado em um notebook com Ryzen 7 5825U, tudo na mesma máquina e sem nenhuma
 | Ingestão | 10 ms | 805 ms | 1.956 ms |
 | Consulta | 2 ms | 50 ms | 447 ms |
 
-A mediana é boa, mas a cauda é longa. O SQLite aceita uma escrita por vez, e a API, o publicador e o Worker disputam essa vez.
+Os números variam entre execuções. Em outra, a mediana da ingestão subiu para 115 ms, com p95 parecido (828 ms).
+
+A cauda é longa porque o SQLite aceita uma escrita por vez, e a API, o publicador e o Worker disputam essa vez.
 
 ## Exemplos de uso
 
