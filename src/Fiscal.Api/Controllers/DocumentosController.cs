@@ -40,6 +40,7 @@ public class DocumentosController(ServicoDocumentos servico, ILogger<DocumentosC
     /// <summary>Lista os documentos, do mais recente para o mais antigo.</summary>
     [HttpGet]
     [ProducesResponseType<Pagina<ItemDocumento>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
     public async Task<IActionResult> Listar([FromQuery] FiltroDocumentos filtro, CancellationToken ct) =>
         Ok(await servico.ListarAsync(filtro, ct));
 
@@ -84,6 +85,7 @@ public class DocumentosController(ServicoDocumentos servico, ILogger<DocumentosC
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Excluir(Guid id, CancellationToken ct) =>
         await servico.ExcluirAsync(id, ct) ? NoContent() : NotFound();
 }
