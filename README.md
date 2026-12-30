@@ -4,7 +4,7 @@ API em .NET 10 que recebe XMLs de NFe, CTe e NFSe (padrão nacional), grava os d
 
 ## Como rodar
 
-Você precisa do [.NET SDK 10](https://dotnet.microsoft.com/download) e de um RabbitMQ em `localhost:5672`. Pode ser o [instalador](https://www.rabbitmq.com/docs/download) ou, se preferir Docker:
+Você precisa do [.NET SDK 10](https://dotnet.microsoft.com/download) e de um RabbitMQ em `localhost:5672`. Pode ser o [instalador](https://www.rabbitmq.com/docs/download), que no Windows exige instalar antes o [Erlang](https://www.erlang.org/downloads) (testei com o Erlang 28.5 e o RabbitMQ 4.4.2), ou, se preferir Docker:
 
 ```
 docker run -d --name fiscal-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:4-management
